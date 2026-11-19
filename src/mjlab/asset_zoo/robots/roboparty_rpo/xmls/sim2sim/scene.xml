@@ -1,0 +1,92 @@
+<mujoco model="Roboparty RPO sim2sim scene">
+  <!-- The training articulation plus the torque motors, joint sensors and IMU
+       outputs the sim2sim harness reads. The robot itself is not duplicated, so
+       the two models cannot drift apart. -->
+  <include file="../rpo.xml"/>
+
+  <!-- Resolve mesh paths from this scene rather than the included XML. -->
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+
+  <statistic center="0 0 0.5" extent="1.5"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7"
+      rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+      rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8"
+      width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true"
+      texrepeat="4 4" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.01" type="plane" material="groundplane"/>
+  </worldbody>
+
+  <!-- Torque motors in joint order; ctrlrange is the training effort limit. -->
+  <actuator>
+    <motor name="left_thigh_yaw_joint" joint="left_thigh_yaw_joint" ctrlrange="-120 120"/>
+    <motor name="left_thigh_roll_joint" joint="left_thigh_roll_joint" ctrlrange="-120 120"/>
+    <motor name="left_thigh_pitch_joint" joint="left_thigh_pitch_joint" ctrlrange="-120 120"/>
+    <motor name="left_knee_joint" joint="left_knee_joint" ctrlrange="-120 120"/>
+    <motor name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" ctrlrange="-27 27"/>
+    <motor name="left_ankle_roll_joint" joint="left_ankle_roll_joint" ctrlrange="-27 27"/>
+    <motor name="right_thigh_yaw_joint" joint="right_thigh_yaw_joint" ctrlrange="-120 120"/>
+    <motor name="right_thigh_roll_joint" joint="right_thigh_roll_joint" ctrlrange="-120 120"/>
+    <motor name="right_thigh_pitch_joint" joint="right_thigh_pitch_joint" ctrlrange="-120 120"/>
+    <motor name="right_knee_joint" joint="right_knee_joint" ctrlrange="-120 120"/>
+    <motor name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" ctrlrange="-27 27"/>
+    <motor name="right_ankle_roll_joint" joint="right_ankle_roll_joint" ctrlrange="-27 27"/>
+    <motor name="torso_joint" joint="torso_joint" ctrlrange="-120 120"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="left_thigh_yaw_pos" joint="left_thigh_yaw_joint"/>
+    <jointpos name="left_thigh_roll_pos" joint="left_thigh_roll_joint"/>
+    <jointpos name="left_thigh_pitch_pos" joint="left_thigh_pitch_joint"/>
+    <jointpos name="left_knee_pos" joint="left_knee_joint"/>
+    <jointpos name="left_ankle_pitch_pos" joint="left_ankle_pitch_joint"/>
+    <jointpos name="left_ankle_roll_pos" joint="left_ankle_roll_joint"/>
+    <jointpos name="right_thigh_yaw_pos" joint="right_thigh_yaw_joint"/>
+    <jointpos name="right_thigh_roll_pos" joint="right_thigh_roll_joint"/>
+    <jointpos name="right_thigh_pitch_pos" joint="right_thigh_pitch_joint"/>
+    <jointpos name="right_knee_pos" joint="right_knee_joint"/>
+    <jointpos name="right_ankle_pitch_pos" joint="right_ankle_pitch_joint"/>
+    <jointpos name="right_ankle_roll_pos" joint="right_ankle_roll_joint"/>
+    <jointpos name="torso_pos" joint="torso_joint"/>
+
+    <jointvel name="left_thigh_yaw_vel" joint="left_thigh_yaw_joint"/>
+    <jointvel name="left_thigh_roll_vel" joint="left_thigh_roll_joint"/>
+    <jointvel name="left_thigh_pitch_vel" joint="left_thigh_pitch_joint"/>
+    <jointvel name="left_knee_vel" joint="left_knee_joint"/>
+    <jointvel name="left_ankle_pitch_vel" joint="left_ankle_pitch_joint"/>
+    <jointvel name="left_ankle_roll_vel" joint="left_ankle_roll_joint"/>
+    <jointvel name="right_thigh_yaw_vel" joint="right_thigh_yaw_joint"/>
+    <jointvel name="right_thigh_roll_vel" joint="right_thigh_roll_joint"/>
+    <jointvel name="right_thigh_pitch_vel" joint="right_thigh_pitch_joint"/>
+    <jointvel name="right_knee_vel" joint="right_knee_joint"/>
+    <jointvel name="right_ankle_pitch_vel" joint="right_ankle_pitch_joint"/>
+    <jointvel name="right_ankle_roll_vel" joint="right_ankle_roll_joint"/>
+    <jointvel name="torso_vel" joint="torso_joint"/>
+
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+  </sensor>
+
+  <!-- Training INIT_STATE: base 0.75 m (+0.02 m clearance), thigh_pitch -0.1,
+       knee 0.3, ankle_pitch -0.2, all other joints 0. MJCF joint order. -->
+  <keyframe>
+    <key name="home"
+      qpos="0 0 0.77 1 0 0 0
+            0 0 -0.1 0.3 -0.2 0
+            0 0 -0.1 0.3 -0.2 0
+            0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,77 @@
+# Sim2sim config for Mjlab-Velocity-Flat-Roboparty-RPO-AMP (Roboparty RPO, the
+# 13-DoF rpo_csl model: legs + torso yaw).
+#
+# Run the newest exported policy with:
+#   uv run scripts/sim2sim/mujoco_rl.py --robot rpo-csl-amp --latest
+
+policy_path: "logs/rsl_rl/rpo_amp/2026-11-14_16-41-16_v10_1mps/2026-11-14_16-41-16_v10_1mps.onnx"
+xml_path: "src/mjlab/asset_zoo/robots/roboparty_rpo/xmls/sim2sim/scene.xml"
+
+simulation_duration: 60
+simulation_dt: 0.005
+# Policy runs every 4 physics steps: 0.005 * 4 = 50 Hz, matching training.
+control_decimation: 4
+
+actuator_mode: torque_pd
+base_body_name: base_link
+
+# MJCF joint order: left thigh yaw/roll/pitch, knee, ankle pitch/roll, the same
+# for the right leg, then torso. These match the training IdealPdActuatorCfg
+# groups; the scene's motor ctrlrange applies the same 120/27 Nm effort clamp.
+kps: [100.0, 100.0, 100.0, 150.0, 40.0, 40.0,
+      100.0, 100.0, 100.0, 150.0, 40.0, 40.0,
+      150.0]
+kds: [3.3, 3.3, 3.3, 5.0, 2.0, 2.0,
+      3.3, 3.3, 3.3, 5.0, 2.0, 2.0,
+      5.0]
+# Fallbacks for exports without action metadata; current ONNX exports carry both.
+position_action_scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+                        0.25, 0.25, 0.25, 0.25]
+action_clip: 100.0
+
+# mjlab rewrites contact parameters on the compiled model (RPO_AMP_COLLISION_CFG).
+# Restore that contract on the raw articulation: feet condim 3 with priority and
+# friction 1.0, every other collision geom condim 1, and left-leg vs right-leg
+# contact (thigh_pitch, knee, foot) on top of terrain contact.
+contact_overrides:
+  - geom_names_expr: "^(left|right)_foot_collision$"
+    condim: 3
+    priority: 1
+    friction: [1.0, 0.005, 0.0001]
+  - geom_names_expr: "^(?!(left|right)_foot_collision$).*_collision$"
+    condim: 1
+    contype: 0
+    conaffinity: 1
+  - geom_names_expr: "^left_(thigh_pitch_link|knee_link|foot)_collision$"
+    contype: 2
+    conaffinity: 5
+  - geom_names_expr: "^right_(thigh_pitch_link|knee_link|foot)_collision$"
+    contype: 4
+    conaffinity: 3
+
+# Training MujocoCfg (make_velocity_env_cfg): implicitfast, pyramidal cone.
+mujoco:
+  integrator: implicitfast
+  iterations: 10
+  ls_iterations: 20
+  ccd_iterations: 50
+  impratio: 1.0
+  cone: pyramidal
+
+# Single-frame actor observation: base_ang_vel 3 + projected_gravity 3 +
+# command 3 + joint_pos 13 + joint_vel 13 + actions 13 = 48. Three term-major
+# frames give the 144 inputs the ONNX expects; the policy network reorders them
+# into whole frames internally. All observation scales are 1 in training.
+lin_vel_scale: 1.0
+ang_vel_scale: 1.0
+dof_pos_scale: 1.0
+dof_vel_scale: 1.0
+cmd_scale: [1.0, 1.0, 1.0]
+obs_buffer_size: 3
+
+# Keyboard teleop limits match the training UniformVelocityCommandCfg ranges.
+diamond_command_constraint: false
+cmd_init: [0.0, 0.0, 0.0]
+lin_vel_x_range: [-0.5, 1.0]
+lin_vel_y_range: [-0.5, 0.5]
+ang_vel_z_range: [-1.5, 1.5]

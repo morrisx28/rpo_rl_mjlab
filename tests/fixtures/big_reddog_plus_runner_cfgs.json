@@ -1,0 +1,2440 @@
+{
+  "flat_stairs_multi_expert_him_rlft": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.multi_expert:MultiExpertHIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 0.05,
+        "std_range": {
+          "__tuple__": [
+            0.02,
+            0.2
+          ]
+        },
+        "std_type": "scalar"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "enc_hidden_dims": {
+          "__tuple__": [
+            128,
+            64,
+            16
+          ]
+        },
+        "encoder_type": "mlp",
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "tar_hidden_dims": {
+          "__tuple__": [
+            128,
+            64
+          ]
+        },
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "him_context_scale": 1.0,
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "skill_dim": 32,
+      "skill_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      }
+    },
+    "algorithm": {
+      "actor_learning_rate": 5e-05,
+      "class_name": "mjlab.rl.multi_expert:MultiExpertHIMPPO",
+      "clip_param": 0.1,
+      "critic_learning_rate": 0.0001,
+      "desired_kl": 0.005,
+      "entropy_coef": 0.001,
+      "estimator_learning_rate": 0.0003,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_hio_epochs": 5,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "phase": "rl_finetune",
+      "schedule": "fixed",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_flat_stairs_multi_expert_him",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 1500,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "blind_multi_expert_rl_finetune_seed42_i1500",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "flat_stairs_multi_expert_him_warmup": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.multi_expert:MultiExpertHIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 0.05,
+        "std_range": {
+          "__tuple__": [
+            0.02,
+            0.2
+          ]
+        },
+        "std_type": "scalar"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "enc_hidden_dims": {
+          "__tuple__": [
+            128,
+            64,
+            16
+          ]
+        },
+        "encoder_type": "mlp",
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "tar_hidden_dims": {
+          "__tuple__": [
+            128,
+            64
+          ]
+        },
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "him_context_scale": 1.0,
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "skill_dim": 32,
+      "skill_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      }
+    },
+    "algorithm": {
+      "actor_learning_rate": 5e-05,
+      "class_name": "mjlab.rl.multi_expert:MultiExpertHIMPPO",
+      "clip_param": 0.1,
+      "critic_learning_rate": 0.0001,
+      "desired_kl": 0.005,
+      "entropy_coef": 0.001,
+      "estimator_learning_rate": 0.0003,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_hio_epochs": 5,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "phase": "critic_warmup",
+      "schedule": "fixed",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_flat_stairs_multi_expert_him",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 1500,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "blind_multi_expert_critic_warmup_seed42_i1500",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "him": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.him:HIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -1.0,
+            1.0
+          ]
+        },
+        "class_name": "BetaDistribution"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "encoder_type": "mlp",
+        "gru_hidden_dim": 128,
+        "gru_num_layers": 1,
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              48,
+              191
+            ]
+          }
+        ]
+      },
+      "estimator_training_mode": "hio",
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "class_name": "mjlab.rl.him:HIMPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.005,
+      "estimator_follow_ppo_lr": false,
+      "estimator_resume_learning_rate": null,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0005,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 1.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_rough_him_velocity",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 5000,
+    "num_steps_per_env": 100,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "",
+    "save_interval": 200,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "him_gru_amp": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.him:HIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -1.0,
+            1.0
+          ]
+        },
+        "class_name": "BetaDistribution"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "encoder_type": "gru",
+        "gru_hidden_dim": 128,
+        "gru_num_layers": 1,
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              48,
+              191
+            ]
+          }
+        ]
+      },
+      "estimator_training_mode": "hio",
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "amp_cfg": {
+        "activation": "elu",
+        "anneal_updates": 800,
+        "batch_size": 4096,
+        "center_posture": false,
+        "dataset_path": "data/big_reddog_plus_slope_amp_v1.npz",
+        "end_weight": 0.05,
+        "gradient_penalty_scale": 5.0,
+        "hidden_dims": {
+          "__tuple__": [
+            512,
+            256
+          ]
+        },
+        "history_length": 4,
+        "joint_order": {
+          "__tuple__": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ]
+        },
+        "learning_rate": 0.0001,
+        "linear_weight_decay": null,
+        "max_grad_norm": 1.0,
+        "observation_group": "amp",
+        "optimizer": "adamw",
+        "replay_capacity": 100000,
+        "style_reward_scale": 1.0,
+        "task_style_lerp": null,
+        "trunk_weight_decay": null,
+        "updates_per_iteration": 4,
+        "warmup_iterations": 10,
+        "weight": 0.3,
+        "weight_decay": 0.0001
+      },
+      "class_name": "mjlab.rl.amp:HIMAMPPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.005,
+      "estimator_follow_ppo_lr": false,
+      "estimator_resume_learning_rate": null,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0005,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 1.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_rough_him_velocity",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 5000,
+    "num_steps_per_env": 100,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "",
+    "save_interval": 200,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "one_step_cts_amp": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts:CTSActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "amp_cfg": {
+        "activation": "elu",
+        "anneal_updates": 1600,
+        "batch_size": 4096,
+        "center_posture": false,
+        "dataset_path": "/home/csl/pineapple_rl_mjlab/data/big_reddog_plus_walk_amp_v2.npz",
+        "end_weight": 0.05,
+        "gradient_penalty_scale": 5.0,
+        "hidden_dims": {
+          "__tuple__": [
+            512,
+            256
+          ]
+        },
+        "history_length": 4,
+        "joint_order": {
+          "__tuple__": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ]
+        },
+        "learning_rate": 5e-05,
+        "linear_weight_decay": null,
+        "max_grad_norm": 1.0,
+        "observation_group": "amp",
+        "optimizer": "adamw",
+        "replay_capacity": 100000,
+        "style_reward_scale": 1.0,
+        "task_style_lerp": null,
+        "trunk_weight_decay": null,
+        "updates_per_iteration": 1,
+        "warmup_iterations": 25,
+        "weight": 0.2,
+        "weight_decay": 0.0001
+      },
+      "class_name": "mjlab.rl.amp:CTSAMPPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 10.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_one_step_cts_amp",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 12000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "one_step_cts_amp_from_scratch",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "one_step_cts_long": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts:CTSActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "class_name": "mjlab.rl.cts:CTSPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 10.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_one_step_cts_long",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 12000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "cts_one_step_slope15_from_scratch_i12000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "one_step_cts_rpo_amp_vel": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts:CTSActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_range": {
+          "__tuple__": [
+            0.05,
+            0.6
+          ]
+        },
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "amp_cfg": {
+        "activation": "relu",
+        "anneal_updates": 0,
+        "batch_size": 6144,
+        "center_posture": true,
+        "dataset_path": "/home/csl/pineapple_rl_mjlab/data/big_reddog_plus_walk_amp_v2.npz",
+        "end_weight": 0.3,
+        "gradient_penalty_scale": 5.0,
+        "hidden_dims": {
+          "__tuple__": [
+            1024,
+            512
+          ]
+        },
+        "history_length": 3,
+        "joint_order": {
+          "__tuple__": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ]
+        },
+        "learning_rate": 0.0001,
+        "linear_weight_decay": 0.01,
+        "max_grad_norm": 1.0,
+        "observation_group": "amp",
+        "optimizer": "adam",
+        "replay_capacity": 102400,
+        "style_reward_scale": 2.0,
+        "task_style_lerp": 0.8,
+        "trunk_weight_decay": 0.0001,
+        "updates_per_iteration": 4,
+        "warmup_iterations": 0,
+        "weight": 0.3,
+        "weight_decay": 0.0001
+      },
+      "class_name": "mjlab.rl.amp:CTSAMPPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_one_step_cts_rpo_amp_vel",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 10000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": false,
+    "resume": false,
+    "run_name": "one_step_cts_rpo_amp_stable_from9500_i10000",
+    "save_interval": 500,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "one_step_cts_rpo_vel": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts:CTSActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "class_name": "mjlab.rl.cts:CTSPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 10.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_one_step_cts_rpo_vel",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 8000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "one_step_cts_rpo_vel_from_scratch_i8000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "ppo_beta": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -1.0,
+            1.0
+          ]
+        },
+        "class_name": "BetaDistribution"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 2.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_velocity",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 5000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "",
+    "save_interval": 200,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "ppo_gaussian": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 2.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_velocity",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 5000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "",
+    "save_interval": 200,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "progressive_stairs_cts_him_rpo": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts_him:CTSHIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "enc_hidden_dims": {
+          "__tuple__": [
+            128,
+            64,
+            16
+          ]
+        },
+        "encoder_type": "mlp",
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "tar_hidden_dims": {
+          "__tuple__": [
+            128,
+            64
+          ]
+        },
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "initial_him_context_gate": 0.0,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "abort_on_him_gate_deadline": true,
+      "class_name": "mjlab.rl.cts_him:CTSHIMPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "him_gate_deadline_updates": 1000,
+      "him_gate_max_velocity_rmse": 0.2,
+      "him_gate_min_latent_effective_rank": 4.0,
+      "him_gate_min_prototype_effective_rank": 8.0,
+      "him_gate_min_prototype_usage": 0.5,
+      "him_gate_ramp_updates": 500,
+      "him_gate_readiness_window": 5,
+      "him_gate_warmup_updates": 250,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 10.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_hio_epochs": 5,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_progressive_stairs_cts_him_rpo",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 8000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "progressive_stairs_cts_him_rpo_seed42_from_scratch_i8000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "rough_slope_him_paper_dr_baseline": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.him:HIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -2.0,
+            2.0
+          ]
+        },
+        "class_name": "BetaDistribution"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "encoder_type": "mlp",
+        "gru_hidden_dim": 128,
+        "gru_num_layers": 1,
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "estimator_training_mode": "ppo",
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.002,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 2.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_rough_slope_him_paper_dr",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 2000,
+    "num_steps_per_env": 100,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "rough_slope_baseline_seed42_i2000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "rough_slope_him_paper_dr_him": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.him:HIMActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -2.0,
+            2.0
+          ]
+        },
+        "class_name": "BetaDistribution"
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "encoder_type": "mlp",
+        "gru_hidden_dim": 128,
+        "gru_num_layers": 1,
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "estimator_training_mode": "hio",
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "class_name": "mjlab.rl.him:HIMPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.002,
+      "estimator_follow_ppo_lr": false,
+      "estimator_resume_learning_rate": null,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 2.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_rough_slope_him_paper_dr",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 2000,
+    "num_steps_per_env": 100,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "rough_slope_him_seed42_i2000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "rough_slope_stairs_him_transition": {
+    "actor": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.him_transition:HIMTransitionActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "action_range": {
+          "__tuple__": [
+            -3.0,
+            3.0
+          ]
+        },
+        "class_name": "mjlab.rl.distributions:TailExpandedBetaDistribution",
+        "expansion_power": 5,
+        "inner_action_range": {
+          "__tuple__": [
+            -2.0,
+            2.0
+          ]
+        }
+      },
+      "estimator_cfg": {
+        "contrastive_loss_scale": 1.0,
+        "enc_hidden_dims": {
+          "__tuple__": [
+            128,
+            64,
+            16
+          ]
+        },
+        "encoder_type": "mlp",
+        "latent_decorrelation_loss_scale": 0.25,
+        "learning_rate": 0.0003,
+        "max_grad_norm": 10.0,
+        "num_prototype": 16,
+        "prototype_diversity_loss_scale": 0.1,
+        "tar_hidden_dims": {
+          "__tuple__": [
+            128,
+            64
+          ]
+        },
+        "temperature": 3.0,
+        "velocity_loss_scale": 1.0
+      },
+      "estimator_target_base_lin_vel_start": 0,
+      "estimator_target_next_actor_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              0,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              9,
+              36
+            ]
+          }
+        ]
+      },
+      "estimator_target_next_obs_slices": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              6
+            ]
+          },
+          {
+            "__tuple__": [
+              12,
+              36
+            ]
+          },
+          {
+            "__tuple__": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "estimator_target_privileged_obs_slices": {
+        "__tuple__": []
+      },
+      "estimator_training_mode": "hio",
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "algorithm": {
+      "action_scale": {
+        "__tuple__": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "actor_learning_rate": 2.5e-05,
+      "cagrad_conflict_aversion": 0.4,
+      "cagrad_dual_learning_rate": 0.25,
+      "cagrad_dual_steps": 32,
+      "cagrad_enabled": false,
+      "class_name": "mjlab.rl.him_transition:HIMTransitionPPO",
+      "clip_param": 0.1,
+      "critic_learning_rate": 0.0001,
+      "critic_ready_explained_variance": 0.6,
+      "critic_ready_window": 5,
+      "desired_kl": 0.0,
+      "dr_bridge_duration": 500,
+      "entropy_coef": 0.0005,
+      "estimator_learning_rate": 0.0003,
+      "flat_anchor_beta": 0.1,
+      "flat_anchor_weight": 0.5,
+      "flat_default_joint_pos": {
+        "__tuple__": [
+          -0.125,
+          0.6,
+          -1.0,
+          0.125,
+          0.6,
+          -1.0,
+          -0.125,
+          -0.6,
+          1.0,
+          0.125,
+          -0.6,
+          1.0
+        ]
+      },
+      "flat_mask_obs_group": "flat_training_mask",
+      "flat_teacher_checkpoint": "/home/csl/pineapple_rl_mjlab/logs/rsl_rl/big_reddog_plus_velocity/2026-08-21_17-36-19/model_4999.pt",
+      "flat_teacher_hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "flat_yaw_anchor_weight": null,
+      "freeze_him": false,
+      "gamma": 0.99,
+      "gradient_conflict_window": 100,
+      "gradient_diagnostics": true,
+      "joint_names": {
+        "__tuple__": [
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint"
+        ]
+      },
+      "lam": 0.95,
+      "learning_rate": 2.5e-05,
+      "max_grad_norm": 1.0,
+      "max_iteration_kl": 0.01,
+      "normalize_advantage_per_mini_batch": false,
+      "num_hio_epochs": 5,
+      "num_learning_epochs": 3,
+      "num_mini_batches": 4,
+      "optimizer": "adam",
+      "pcgrad_enabled": false,
+      "phase": "critic_warmup",
+      "schedule": "fixed",
+      "share_cnn_encoders": false,
+      "slope_anchor_beta": 0.1,
+      "slope_anchor_deadband": 0.05,
+      "slope_anchor_weight": 0.25,
+      "slope_mask_obs_group": "slope_training_mask",
+      "slope_teacher_checkpoint": "/home/csl/pineapple_rl_mjlab/logs/rsl_rl/big_reddog_plus_rough_slope_him_paper_dr/2026-08-30_18-20-11_him_blind_stair_rpo_finetune_from_model_4999_seed42_to10000/model_8550.pt",
+      "smoothness_ramp_duration": 250,
+      "student_default_joint_pos": {
+        "__tuple__": [
+          -0.1,
+          0.4,
+          -1.0,
+          0.1,
+          0.4,
+          -1.0,
+          -0.1,
+          -0.4,
+          1.0,
+          0.1,
+          -0.4,
+          1.0
+        ]
+      },
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "MLPModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_him_transition",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 5000,
+    "num_steps_per_env": 100,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "blind_him_transition_critic_warmup_seed42_i5000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  },
+  "three_step_cts_rpo_vel": {
+    "actor": {
+      "activation": "elu",
+      "actor_obs_group": "actor",
+      "class_name": "mjlab.rl.cts:CTSActorModel",
+      "cnn_cfg": null,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 1.0,
+        "std_type": "scalar"
+      },
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "history_length": 6,
+      "latent_dim": 32,
+      "obs_normalization": false,
+      "obs_term_dims": {
+        "__tuple__": [
+          3,
+          3,
+          3,
+          12,
+          12,
+          12
+        ]
+      },
+      "privileged_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "privileged_obs_group": "critic",
+      "proprio_hidden_dims": {
+        "__tuple__": [
+          512,
+          256
+        ]
+      },
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null,
+      "role_obs_group": "cts_role"
+    },
+    "algorithm": {
+      "class_name": "mjlab.rl.cts:CTSPPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 10.0,
+      "normalize_advantage_per_mini_batch": false,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "num_reconstruction_epochs": 5,
+      "optimizer": "adam",
+      "reconstruction_learning_rate": 0.001,
+      "reconstruction_max_grad_norm": 10.0,
+      "schedule": "adaptive",
+      "share_cnn_encoders": false,
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "class_name": "OnPolicyRunner",
+    "clip_actions": 3.0,
+    "critic": {
+      "activation": "elu",
+      "class_name": "mjlab.rl.cts:CTSCriticModel",
+      "cnn_cfg": null,
+      "distribution_cfg": null,
+      "hidden_dims": {
+        "__tuple__": [
+          512,
+          256,
+          128
+        ]
+      },
+      "obs_normalization": false,
+      "privileged_obs_group": "critic",
+      "rnn_hidden_dim": 256,
+      "rnn_num_layers": 1,
+      "rnn_type": null
+    },
+    "experiment_name": "big_reddog_plus_slope_three_step_cts_rpo_vel",
+    "load_checkpoint": "model_.*.pt",
+    "load_run": ".*",
+    "logger": "wandb",
+    "max_iterations": 8000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "actor": {
+        "__tuple__": [
+          "actor",
+          "critic",
+          "cts_role"
+        ]
+      },
+      "critic": {
+        "__tuple__": [
+          "critic",
+          "actor",
+          "cts_role"
+        ]
+      }
+    },
+    "restore_env_state_on_resume": true,
+    "resume": false,
+    "run_name": "three_step_cts_rpo_vel_from_scratch_i8000",
+    "save_interval": 250,
+    "seed": 42,
+    "upload_model": true,
+    "wandb_project": "mjlab",
+    "wandb_tags": {
+      "__tuple__": []
+    }
+  }
+}
