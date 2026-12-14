@@ -69,6 +69,38 @@ The scene `src/mjlab/asset_zoo/robots/roboparty_rpo/xmls/sim2sim/scene.xml` incl
 the training `rpo.xml` and adds the torque motors, joint sensors and a keyframe. See
 `scripts/sim2sim/README.md`.
 
+## Deploy (exploy)
+
+`scripts/sim2real/exploy_export.py` exports a policy with
+[exploy](https://github.com/rai-opensource/exploy) as one ONNX graph that holds the
+whole control step:
+- observation terms and their history;
+- normalization;
+- the actor;
+- action processing.
+
+Its metadata carries the joint order, PD gains, control rate, command ranges and
+default pose. The C++ runtime in
+`pineapple_exploy` (branch `rpo`) runs that graph on the Raspberry Pi 5 over the same
+unitree_sdk2 DDS link as `pineapple_hardware_interface`.
+
+exploy is not a dependency of this repository. pineapple_exploy builds a separate
+environment from this repository's lock:
+
+```sh
+MJLAB=$PWD /path/to/pineapple_exploy/export/setup_env.sh   # once: export/.venv-rpo
+/path/to/pineapple_exploy/export/.venv-rpo/bin/python scripts/sim2real/exploy_export.py \
+  --task Mjlab-Velocity-Flat-Roboparty-RPO-AMP \
+  --checkpoint logs/rsl_rl/rpo_amp/<run>/model_<n>.pt --output-dir onnx
+uv run scripts/sim2sim/exploy_rl.py --robot rpo-csl-amp --policy onnx/policy.onnx
+```
+
+The export fails unless exploy's `evaluate` finds that the graph and the mjlab
+environment agree step by step. pineapple_exploy's `export/export_policy.py` wraps
+the same exporter (`exporter.py` is a copy of `exploy_export.py`). It also checks
+the policy in sim2sim and writes the golden data the C++ replay test needs. Use it
+for policies headed to the robot.
+
 ## AMP motion dataset
 
 `data/rpo_csl_amp_v2.npz` (used by the AMP task) and `data/rpo_csl_amp_v1.npz` are
@@ -110,7 +142,9 @@ src/mjlab/asset_zoo/robots/roboparty_rpo/      robot constants, MJCF, meshes, si
 src/mjlab/tasks/velocity/config/roboparty_rpo/ task configs, rewards (_mdp), model,
                                                AMP algorithm (_amp), symmetry
 src/mjlab/rl/amp/                              adversarial motion prior
-scripts/sim2sim/                               MuJoCo sim2sim harness and configs
+scripts/sim2sim/                               MuJoCo sim2sim harness and configs,
+                                               exploy_rl.py for exploy exports
+scripts/sim2real/exploy_export.py              exploy ONNX export
 scripts/benchmarks/convert_rpo_amp_motions.py  AMP dataset builder
 data/                                          AMP motion datasets
 ```

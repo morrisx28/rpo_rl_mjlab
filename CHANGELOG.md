@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+- `scripts/sim2real/exploy_export.py` exports a policy with exploy as one ONNX graph:
+  observations and their history, normalization, the actor and action processing.
+  It is checked step by step against the environment. The `deploy.*` metadata is
+  what pineapple_exploy's C++ runtime (branch `rpo`) needs to run the policy on the
+  robot. The script runs in an environment built from this repository's lock plus
+  exploy.
+- `scripts/sim2sim/exploy_rl.py` runs such an export in the sim2sim scene from raw
+  robot state. `--reference` compares it step by step with the mjlab ONNX.
+
 ## 0.1.0
 
 Initial RPO-only repository, cut from the `pineapple_rl_mjlab` fork of mjlab 1.5.3.

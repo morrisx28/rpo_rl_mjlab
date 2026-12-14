@@ -58,3 +58,33 @@ Headless logging, with a constant command or a replayed one:
 uv run python scripts/sim2sim/headless_sim_log.py \
   --config scripts/sim2sim/config/rpo_csl_amp.yaml --vx 0.5 --duration 10
 ```
+
+## exploy policies
+
+`exploy_rl.py` runs an ONNX from `scripts/sim2real/exploy_export.py` in the same
+scene. That graph holds the whole control step (observations and their history,
+normalization, the actor and action processing), so the runner builds no
+observations. It feeds raw state and copies each `memory.*` output back to its
+input:
+- joint positions and velocities;
+- base orientation;
+- the IMU gyro;
+- the twist command.
+
+It then applies the joint targets with the gains, joint order and `sim_dt` ×
+decimation from the ONNX metadata. The YAML only supplies the scene, MuJoCo
+options, contact overrides and teleop ranges. The C++ runtime on the robot
+(pineapple_exploy, branch `rpo`) does the same.
+
+```sh
+uv run scripts/sim2sim/exploy_rl.py --robot rpo-csl-amp \
+  --policy policy.onnx --reference latest --command 0.5,0,0 --headless
+```
+
+`--reference` runs the mjlab ONNX of the same checkpoint through `mujoco_rl.py`'s
+observation pipeline on the same states. After each step it takes exploy's last
+action, then prints the largest observation, action and target gaps. Without
+`--command`, the keyboard drives the robot.
+
+If the YAML's `kps`/`kds` differ from the policy's training gains, the runner says
+so and uses the training gains.
